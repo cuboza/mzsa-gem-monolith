@@ -217,7 +217,11 @@ export const TrailerCard = ({ trailer, onOrder, onClick, selected, hideActions }
                 onClick={(e) => {
                   e.stopPropagation();
                   // Переходим в конфигуратор с выбранным прицепом
-                  onOrder ? onOrder(trailer) : navigate('/configurator', { state: { trailer, skipToStep: 2 } });
+                  if (onOrder) {
+                    onOrder(trailer);
+                  } else {
+                    navigate('/configurator', { state: { trailer, skipToStep: 2 } });
+                  }
                 }}
                 className="bg-orange-600 hover:bg-orange-600 text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg font-semibold text-xs sm:text-sm shadow-md transition-colors flex items-center justify-center"
               >

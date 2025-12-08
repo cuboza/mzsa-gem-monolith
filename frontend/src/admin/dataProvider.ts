@@ -45,11 +45,12 @@ export const dataProvider: DataProvider = {
       case 'users':
         data = await db.getUsers();
         break;
-      case 'settings':
+      case 'settings': {
         // Settings is a singleton, but React Admin expects a list
         const settings = await db.getSettings();
         data = settings ? [{ id: 'default', ...settings }] : [];
         break;
+      }
       default:
         throw new Error(`Unknown resource ${resource}`);
     }
@@ -62,8 +63,8 @@ export const dataProvider: DataProvider = {
       // Обработка вложенных полей (например customer.name)
       const getField = (obj: any, path: string) => path.split('.').reduce((acc, part) => acc && acc[part], obj);
       
-      let valA = getField(a, field);
-      let valB = getField(b, field);
+      const valA = getField(a, field);
+      const valB = getField(b, field);
 
       // Преобразуем строковые числа в числа для корректной сортировки
       // Извлекаем число из строки (например "5 шт" → 5, "15" → 15)
@@ -142,10 +143,11 @@ export const dataProvider: DataProvider = {
       case 'users':
         item = await db.getUser(id);
         break;
-      case 'settings':
+      case 'settings': {
         const settings = await db.getSettings();
         item = settings ? { id: 'default', ...settings } : null;
         break;
+      }
     }
     
     if (!item) throw new Error('Item not found');
@@ -160,10 +162,11 @@ export const dataProvider: DataProvider = {
       case 'customers': data = await db.getCustomers(); break;
       case 'accessories': data = await db.getAccessories(); break;
       case 'users': data = await db.getUsers(); break;
-      case 'settings': 
+      case 'settings': {
         const s = await db.getSettings();
         data = s ? [{ id: 'default', ...s }] : [];
         break;
+      }
     }
     
     const items = data.filter(item => params.ids.includes(item.id));

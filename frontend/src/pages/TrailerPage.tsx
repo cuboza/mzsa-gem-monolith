@@ -12,6 +12,24 @@ export const TrailerPage = () => {
   const [trailer, setTrailer] = useState<Trailer | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Все хуки должны вызываться ДО условных возвратов
+  const breadcrumbs = useMemo(() => ([
+    { name: 'Главная', url: '/' },
+    { name: 'Каталог', url: '/catalog' },
+    ...(trailer ? [{ name: trailer.model }] : []),
+  ]), [trailer]);
+
+  const image = trailer ? getMainImage(trailer) : '';
+  const pageTitle = trailer ? `${trailer.model} — ${trailer.name}` : 'Загрузка...';
+  
+  useMetaTags({
+    title: pageTitle,
+    description: trailer?.description || `Прицеп от официального дилера МЗСА`,
+    image: image || undefined,
+    url: typeof window !== 'undefined' ? window.location.href : undefined,
+    type: 'product',
+  });
+
   useEffect(() => {
     const load = async () => {
       if (!id) {
@@ -30,6 +48,19 @@ export const TrailerPage = () => {
     load();
   }, [id]);
 
+  useEffect(() => {
+    if (!trailer) return;
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', window.location.href);
+  }, [trailer]);
+
+  // Условные возвраты ПОСЛЕ всех хуков
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
@@ -52,33 +83,6 @@ export const TrailerPage = () => {
       </div>
     );
   }
-
-  const breadcrumbs = useMemo(() => ([
-    { name: 'Главная', url: '/' },
-    { name: 'Каталог', url: '/catalog' },
-    { name: trailer.model },
-  ]), [trailer.model]);
-
-  const image = getMainImage(trailer);
-  const pageTitle = `${trailer.model} — ${trailer.name}`;
-  useMetaTags({
-    title: pageTitle,
-    description: trailer.description || `Прицеп ${trailer.model} от официального дилера МЗСА`,
-    image,
-    url: typeof window !== 'undefined' ? window.location.href : undefined,
-    type: 'product',
-  });
-
-  useEffect(() => {
-    if (typeof document === 'undefined' || typeof window === 'undefined') return;
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', window.location.href);
-  }, [trailer]);
 
   return (
     <>

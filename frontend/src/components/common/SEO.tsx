@@ -212,14 +212,14 @@ export const useMetaTags = ({ title, description, image, url, type = 'website' }
     document.title = title;
     
     // Обновляем meta description
-    let metaDesc = document.querySelector('meta[name="description"]');
+    const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', description);
     }
 
     // Обновляем OG теги
     const updateOgTag = (property: string, content: string) => {
-      let tag = document.querySelector(`meta[property="${property}"]`);
+      const tag = document.querySelector(`meta[property="${property}"]`);
       if (tag) {
         tag.setAttribute('content', content);
       }

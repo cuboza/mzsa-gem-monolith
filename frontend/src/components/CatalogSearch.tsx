@@ -27,7 +27,6 @@ export const CatalogSearch = ({ value, onChange, onVehicleSelect }: CatalogSearc
 
   useEffect(() => {
     if (value.length > 1) {
-      // @ts-ignore - vehiclesDb structure might need casting
       const results = searchVehicles(vehiclesDb.vehicles as VehicleModel[], value, { limit: 5 });
       setSuggestions(results);
       setIsOpen(results.length > 0);
@@ -65,7 +64,7 @@ export const CatalogSearch = ({ value, onChange, onVehicleSelect }: CatalogSearc
             onChange('');
             setSuggestions([]);
             if (onVehicleSelect) {
-              // @ts-ignore - passing null to reset
+              // @ts-expect-error - passing null to reset
               onVehicleSelect(null);
             }
           }}

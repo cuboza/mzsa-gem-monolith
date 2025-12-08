@@ -1,4 +1,4 @@
-﻿import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Settings, Award, MapPin, Phone, Clock, ExternalLink, Shield, Truck, Wrench, CheckCircle, ChevronLeft, ChevronRight, Users, Box, Puzzle } from 'lucide-react';
 import { useHeroSlides } from '../hooks/useHeroSlides';
@@ -348,7 +348,6 @@ export const Home = () => {
                   <img 
                     src={feature.image} 
                     alt={feature.title} 
-                    // @ts-ignore
                     className={`w-full h-full ${feature.imageFit || 'object-cover'} transform group-hover:scale-110 transition-transform duration-700`}
                     onError={(e) => { (e.target as HTMLImageElement).src = 'https://placehold.co/600x400?text=' + feature.title; }}
                   />
@@ -361,10 +360,8 @@ export const Home = () => {
                   <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4 flex-grow">
                     {feature.description}
                   </p>
-                  {/* @ts-ignore */}
                   {feature.subImages && (
                     <div className="grid grid-cols-4 gap-2 mb-4">
-                      {/* @ts-ignore */}
                       {feature.subImages.map((img, i) => (
                         <img key={i} src={img} alt="" className="w-full h-12 object-cover rounded border border-gray-200 dark:border-gray-600" />
                       ))}

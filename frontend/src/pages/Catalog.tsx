@@ -48,7 +48,6 @@ export const Catalog = () => {
   // Если q точно совпадает с "Brand Model" техники — устанавливаем selectedVehicle
   useEffect(() => {
     if (queryParam && !selectedVehicle) {
-      // @ts-ignore - vehiclesDb structure
       const results = searchVehicles(vehiclesDb.vehicles as VehicleModel[], queryParam, { limit: 1 });
       if (results.length > 0) {
         const match = results[0].vehicle;

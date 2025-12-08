@@ -249,7 +249,7 @@ export const SupabaseProvider: IDatabaseProvider = {
     const categories = await loadCategories();
     
     // Парсим умный поиск
-    let parsedSearch = params?.q ? parseSearchQuery(params.q) : null;
+    const parsedSearch = params?.q ? parseSearchQuery(params.q) : null;
     
     // Находим category_id по slug если передана категория
     let categoryId: string | null = null;
